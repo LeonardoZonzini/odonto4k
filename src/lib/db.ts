@@ -191,8 +191,8 @@ function semearConta(db: DatabaseSync) {
     const id = randomBytes(12).toString("base64url");
     const t = Date.now();
     db.prepare(
-      "INSERT INTO users (id,email,nome,whatsapp,senha_hash,email_verificado,plano,teste_fim,ip_cadastro,criado_em,ultimo_acesso) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-    ).run(id, email, "Conta Teste", "00000000000", hash, 1, "teste", t + 30 * 86400000, "local", t, t);
+      "INSERT INTO users (id,email,nome,whatsapp,senha_hash,email_verificado,onboarding_ok,tutorial_ok,plano,teste_fim,ip_cadastro,criado_em,ultimo_acesso) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+    ).run(id, email, "Conta Teste", "00000000000", hash, 1, 1, 1, "teste", t + 30 * 86400000, "local", t, t);
     db.prepare("INSERT INTO ledger (user_id,bolsa,delta,motivo,ref,criado_em) VALUES (?,?,?,?,?,?)").run(
       id, "plano", 10, "Créditos do teste gratuito", "", t,
     );
