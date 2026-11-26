@@ -55,7 +55,7 @@ export default async function Creditos() {
           {acesso.tipo === "expirado" && "Seu acesso está pausado. Escolha um plano para voltar a simular."}
         </p>
         <p className="note">
-          Cada geração com IA (lentes ou alinhamento) usa 1 crédito e entrega 3 versões. Clareamento, análise do sorriso, comparação e propostas não gastam
+          Cada geração com IA (lentes ou alinhamento) usa 1 crédito e entrega 1 simulação. Clareamento, análise do sorriso, comparação e propostas não gastam
           créditos.
         </p>
       </div>

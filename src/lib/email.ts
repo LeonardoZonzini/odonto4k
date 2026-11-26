@@ -96,7 +96,7 @@ export const SEQUENCIA_TESTE: { tipo: string; aposDias: number; assunto: string;
     assunto: "Lentes e alinhamento com IA: você ainda tem créditos",
     titulo: "Seus créditos de IA estão esperando",
     corpo:
-      "Com um crédito você gera 3 versões do sorriso com lentes ou com os dentes alinhados. Depois é só enviar a proposta pelo WhatsApp do paciente.",
+      "Com um crédito você gera a simulação do sorriso com lentes ou com os dentes alinhados. Depois é só enviar a proposta pelo WhatsApp do paciente.",
     botao: "Gerar uma simulação",
   },
   {

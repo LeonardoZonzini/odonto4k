@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { falha, json, usuarioDaApi } from "@/lib/api";
 import { APP_URL } from "@/lib/config";
+import { acessoDe } from "@/lib/creditos";
 import { agora, evento, novoId, rodar, todos, um } from "@/lib/db";
 import { Tratamento, VERSAO_CIENCIA } from "@/lib/ciencia";
 import { carimbar, lerArquivo, salvarArquivo } from "@/lib/imagem";
@@ -8,6 +9,7 @@ import { carimbar, lerArquivo, salvarArquivo } from "@/lib/imagem";
 export async function POST(req: Request) {
   const u = await usuarioDaApi(req);
   if (u instanceof Response) return u;
+  if (!acessoDe(u).ativo) return falha("Seu acesso está pausado. Escolha um plano para criar propostas.", 402, { paywall: true });
   const c = (await req.json().catch(() => null)) as { planId?: string; titulo?: string; texto?: string; valor?: string } | null;
   const titulo = String(c?.titulo || "").trim().slice(0, 90);
   if (!c?.planId || titulo.length < 3) return falha("Dê um nome ao tratamento proposto.");

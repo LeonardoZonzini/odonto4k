@@ -49,7 +49,7 @@ export const PLANOS: Record<
 export const PACOTE = { creditos: 30, preco: 47 };
 
 export const CUSTO_GERACAO = 1;
-export const VARIACOES = 3;
+export const VARIACOES = 1;
 
 export const TOLERANCIA_PAGAMENTO_DIAS = 3;
 export const RETENCAO_INATIVO_DIAS = 90;

@@ -55,7 +55,7 @@ const LOG_GERACAO: [number, string][] = [
   [0, "foto recebida"],
   [1.5, "isolando a região do sorriso"],
   [4, "protegendo lábios, pele e rosto"],
-  [7, "desenhando 3 versões do tratamento"],
+  [7, "desenhando o resultado do tratamento"],
   [24, "ajustando luz e textura do esmalte"],
   [42, "encaixando o resultado na foto original"],
 ];
@@ -289,7 +289,7 @@ export function Estudio(props: PropsEstudio) {
           setSaldo(j.saldo);
           setGerando(null);
           setNivel(0);
-          avisar("3 versões prontas. Toque para escolher.");
+          avisar("Simulação pronta.");
           setRevelar(Date.now());
           try {
             navigator.vibrate?.([12, 60, 24]);
@@ -771,7 +771,7 @@ export function Estudio(props: PropsEstudio) {
                   <Opcoes rotulo="Cor" valor={lentes.cor} aoMudar={(v) => setLentes((l) => ({ ...l, cor: v }))} opcoes={[["BL1", "BL1"], ["BL2", "BL2"], ["A1", "A1"], ["B1", "B1"]]} />
                   <Opcoes rotulo="Dentes" valor={String(lentes.dentes)} aoMudar={(v) => setLentes((l) => ({ ...l, dentes: Number(v) }))} opcoes={[["6", "6"], ["8", "8"], ["10", "10"]]} />
                   <button className="btn shine" disabled={Boolean(gerando)} onClick={() => gerar("lentes")}>
-                    Gerar 3 versões · 1 crédito
+                    Gerar simulação · 1 crédito
                   </button>
                 </div>
               )}
@@ -785,7 +785,7 @@ export function Estudio(props: PropsEstudio) {
                     Clarear um ou dois tons junto
                   </button>
                   <button className="btn shine" disabled={Boolean(gerando)} onClick={() => gerar("aparelho")}>
-                    Gerar 3 versões · 1 crédito
+                    Gerar simulação · 1 crédito
                   </button>
                 </div>
               )}
@@ -811,7 +811,7 @@ export function Estudio(props: PropsEstudio) {
 
               {geracoes.length > 0 && (
                 <div className="flex flex-col gap-2">
-                  <span className="kick">Versões</span>
+                  <span className="kick">Simulações</span>
                   <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
                     <Miniatura ativa={base === ""} rotulo="Original" url={urlOriginal} aoEscolher={() => escolherBase("")} />
                     {geracoes.flatMap((g) =>

@@ -1,4 +1,5 @@
 import { falha, json, usuarioDaApi } from "@/lib/api";
+import { acessoDe } from "@/lib/creditos";
 import { agora, rodar, um } from "@/lib/db";
 import { normalizarFoto, salvarArquivo } from "@/lib/imagem";
 
@@ -8,6 +9,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const plano = um<{ id: string; patient_id: string }>("SELECT id, patient_id FROM plans WHERE id = ? AND user_id = ?", id, u.id);
   if (!plano) return falha("Plano não encontrado.", 404);
+  if (!acessoDe(u).ativo) return falha("Seu acesso está pausado. Escolha um plano para continuar.", 402, { paywall: true });
   const fd = await req.formData().catch(() => null);
   const arquivo = fd?.get("imagem");
   if (!(arquivo instanceof File) || !arquivo.size) return falha("Imagem ausente.");
