@@ -61,9 +61,10 @@ export function Abertura({
     marcarVisto();
     const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const relogios = [
-      setTimeout(() => setFase((f) => (f === "carga" ? "ola" : f)), calmo ? 250 : 1300),
-      setTimeout(() => setFase((f) => (f === "fim" ? f : "saindo")), calmo ? 1500 : 3500),
-      setTimeout(() => setFase("fim"), calmo ? 1600 : 4000),
+      // Abertura de 5 s: logo e barra (até ~1,9 s), foto e nome (até ~4,5 s) e saída suave.
+      setTimeout(() => setFase((f) => (f === "carga" ? "ola" : f)), calmo ? 250 : 1900),
+      setTimeout(() => setFase((f) => (f === "fim" ? f : "saindo")), calmo ? 1500 : 4550),
+      setTimeout(() => setFase("fim"), calmo ? 1600 : 5000),
     ];
     return () => relogios.forEach(clearTimeout);
   }, [mostrar]);

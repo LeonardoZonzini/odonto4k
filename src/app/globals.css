@@ -1113,7 +1113,7 @@ p {
   transform-origin: left;
   background: linear-gradient(90deg, var(--cy-deep), var(--cy), var(--vi-txt));
   box-shadow: 0 0 12px var(--cy);
-  animation: encher 1.15s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: encher 1.8s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 .abertura .status {
   font: 700 10px var(--mono);

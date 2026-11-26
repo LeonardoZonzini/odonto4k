@@ -20,7 +20,7 @@ export function FormPerfil({ nome, whatsapp, clinica, temLogo, logoV }: { nome: 
         <input name="clinica" defaultValue={clinica} maxLength={80} placeholder="Clínica Sorriso Novo" />
       </label>
       <div className="campo">
-        <span>Logo da clínica</span>
+        <span>Foto de perfil ou logo da clínica</span>
         <div className="flex items-center gap-3">
           {temLogo && (
             // eslint-disable-next-line @next/next/no-img-element

@@ -37,13 +37,16 @@ export async function criarSessao(userId: string) {
     t,
     t + SESSAO_DIAS * DIA,
   );
-  (await cookies()).set(COOKIE, token, {
+  const loja = await cookies();
+  loja.set(COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: SESSAO_DIAS * 24 * 60 * 60,
   });
+  // Toda entrada nova (login ou cadastro) toca a abertura animada, mesmo que o cookie "visto" ainda não tenha vencido.
+  loja.delete("o4k_visto");
 }
 
 export async function encerrarSessao() {
